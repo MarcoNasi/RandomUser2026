@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomUser 2026 | 2026 Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+    <div class="glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-wrapper">
+        <nav class="glass-nav">
+            <div class="logo">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <span>RandomUser<span>2026</span></span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" data-target="guide-panel"><i class="fa-solid fa-book"></i> Guida</button>
+                <button class="nav-btn" data-target="project-panel"><i class="fa-solid fa-code"></i> Progetto</button>
+                <button class="nav-btn" data-target="credits-panel"><i class="fa-solid fa-copyright"></i> Crediti</button>
+            </div>
+            <div class="debug-control">
+                <label class="debug-toggle">
+                    <input type="checkbox" id="debug-checkbox">
+                    <span class="slider"></span>
+                </label>
+                <span class="debug-label">DEBUG MODE</span>
+            </div>
+            <div class="nav-info">
+                <span id="live-time">00:00:00</span>
+            </div>
+        </nav>
+
+        <header class="hero-section">
+            <h1 class="reveal-text">RandomUser come dovrebbe essere <span>nel big 2026</span></h1>
+            <p class="subtitle">Profili utente con vibe 2026 - Ispriazione glass-morphism (Apple).</p>
+        </header>
+
+        <div id="info-overlay" class="info-overlay hidden">
+            <div id="guide-panel" class="info-panel glass-morphism hidden">
+                <button class="close-panel"><i class="fa-solid fa-xmark"></i></button>
+                <h2><i class="fa-solid fa-book"></i> Come usare RandomUser</h2>
+                <div class="panel-content">
+                    <p>RandomUser è un servizio API gratuito che fornisce profili utente generati casualmente. Ecco come interagire con questa interfaccia:</p>
+                    <ul>
+                        <li><strong>Quantità:</strong> Inserisci il numero di profili che desideri generare (da 1 a 50).</li>
+                        <li><strong>Genere:</strong> Filtra i risultati per ottenere solo uomini, solo donne o entrambi.</li>
+                        <li><strong>Nazionalità:</strong> Seleziona una regione specifica per localizzare i profili generati.</li>
+                        <li><strong>Debug Mode:</strong> Attiva il toggle in alto per analizzare i dati tecnici in console.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="project-panel" class="info-panel glass-morphism hidden">
+                <button class="close-panel"><i class="fa-solid fa-xmark"></i></button>
+                <h2><i class="fa-solid fa-code"></i> Dietro le Quinte</h2>
+                <div class="panel-content">
+                    <p>Questo progetto è stato realizzato utilizzando tecnologie web moderne per offrire un'esperienza utente di alto livello:</p>
+                    <ul>
+                        <li><strong>HTML5 Semantico:</strong> Per una struttura solida e accessibile.</li>
+                        <li><strong>CSS3 Avanzato:</strong> Utilizzo di Glassmorphism, Mesh Gradients e animazioni Keyframes per l'estetica futuristica.</li>
+                        <li><strong>JavaScript ES6+:</strong> Gestione asincrona delle API tramite Fetch, manipolazione dinamica del DOM e calcoli statistici in tempo reale.</li>
+                        <li><strong>Debug System:</strong> Sistema integrato di monitoraggio delle richieste e analisi del payload JSON.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="credits-panel" class="info-panel glass-morphism hidden">
+                <button class="close-panel"><i class="fa-solid fa-xmark"></i></button>
+                <h2><i class="fa-solid fa-copyright"></i> Crediti e Diritti</h2>
+                <div class="panel-content text-center">
+                    <div class="credit-item">
+                        <i class="fa-solid fa-server"></i>
+                        <p>Dati forniti da: <strong>RandomUser.me API</strong></p>
+                    </div>
+                    <div class="credit-item">
+                        <i class="fa-solid fa-user-ninja"></i>
+                        <p>Sviluppo Interfaccia: <strong>Marco Nasi</strong></p>
+                    </div>
+                    <div class="credit-item">
+                        <i class="fa-solid fa-school"></i>
+                        <p>Anno: <strong>2026</strong> | Istituto: <strong>Vallauri</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="config-bar glass-morphism">
+            <div class="input-wrapper group">
+                <label for="user-count">Quantità Soggetti</label>
+                <div class="input-inner">
+                    <i class="fa-solid fa-users"></i>
+                    <input type="number" id="user-count" min="1" max="50" value="12">
+                </div>
+            </div>
+            <div class="input-wrapper group">
+                <label for="gender">Filtro Genere</label>
+                <div class="input-inner">
+                    <i class="fa-solid fa-venus-mars"></i>
+                    <select id="gender">
+                        <option value="">Tutti i Generi</option>
+                        <option value="male">Uomo</option>
+                        <option value="female">Donna</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-wrapper group">
+                <label for="nat">Localizzazione</label>
+                <div class="input-inner">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <select id="nat">
+                        <option value="">Global (Tutte)</option>
+                        <option value="AU">Australia</option>
+                        <option value="BR">Brasile</option>
+                        <option value="CA">Canada</option>
+                        <option value="CH">Svizzera</option>
+                        <option value="DE">Germania</option>
+                        <option value="ES">Spagna</option>
+                        <option value="FR">Francia</option>
+                        <option value="GB">Regno Unito</option>
+                        <option value="IT">Italia</option>
+                        <option value="US">USA</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button id="generate-btn" class="glow-button">
+                    <span>Inizializza</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+        </section>
+
+        <div class="content-layout">
+            <div class="main-display">
+                <div id="user-display" class="dynamic-grid">
+                    
+                </div>
+            </div>
+
+            <aside class="glass-morphism panel stats-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Analisi Dati Real-time</h3>
+                </div>
+                <div id="stats-content" class="stats-grid">
+                    <div class="empty-stats">In attesa di dati...</div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="scanner-line"></div>
+        <div class="loader-text">Connessione a RandomUser API...</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
