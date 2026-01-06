@@ -1,189 +1,189 @@
-const userDisplay = document.getElementById('user-display');
-const generateBtn = document.getElementById('generate-btn');
-const userCountInput = document.getElementById('user-count');
-const genderSelect = document.getElementById('gender');
-const natSelect = document.getElementById('nat');
-const statsContent = document.getElementById('stats-content');
-const loader = document.getElementById('loader');
-const liveTime = document.getElementById('live-time');
-const infoOverlay = document.getElementById('info-overlay');
-const navBtns = document.querySelectorAll('.nav-btn');
-const closeBtns = document.querySelectorAll('.close-panel');
-const infoPanels = document.querySelectorAll('.info-panel');
-const debugCheckbox = document.getElementById('debug-checkbox');
+$(function() {
+    const $userDisplay = $('#user-display');
+    const $generateBtn = $('#generate-btn');
+    const $userCountInput = $('#user-count');
+    const $genderSelect = $('#gender');
+    const $natSelect = $('#nat');
+    const $statsContent = $('#stats-content');
+    const $loader = $('#loader');
+    const $liveTime = $('#live-time');
+    const $infoOverlay = $('#info-overlay');
+    const $debugCheckbox = $('#debug-checkbox');
+    const $navBtns = $('.nav-btn');
+    const $closeBtns = $('.close-panel');
+    const $infoPanels = $('.info-panel');
 
-let isDebugMode = false;
+    let isDebugMode = false;
 
-function updateClock() {
-    const now = new Date();
-    liveTime.textContent = now.toLocaleTimeString('it-IT', { hour12: false });
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-debugCheckbox.addEventListener('change', (e) => {
-    isDebugMode = e.target.checked;
-    if (isDebugMode) {
-        console.log("%c DEBUG MODE ATTIVATA ", "background: #00f2ff; color: #000; font-weight: bold; padding: 5px; border-radius: 3px;");
-    } else {
-        console.log("%c DEBUG MODE DISATTIVATA ", "background: #ff4b2b; color: #fff; font-weight: bold; padding: 5px; border-radius: 3px;");
+    function updateClock() {
+        const now = new Date();
+        $liveTime.text(now.toLocaleTimeString('it-IT', { hour12: false }));
     }
-});
+    setInterval(updateClock, 1000);
+    updateClock();
 
-async function fetchUsers() {
-    let count = parseInt(userCountInput.value) || 12;
-    if (count < 1) count = 1;
-    if (count > 50) count = 50;
-    
-    const params = new URLSearchParams({
-        results: count
+    $debugCheckbox.on('change', function() {
+        isDebugMode = $(this).is(':checked');
+        if (isDebugMode) {
+            console.log("%c DEBUG MODE ATTIVATA ", "background: #00f2ff; color: #000; font-weight: bold; padding: 5px; border-radius: 3px;");
+        } else {
+            console.log("%c DEBUG MODE DISATTIVATA ", "background: #ff4b2b; color: #fff; font-weight: bold; padding: 5px; border-radius: 3px;");
+        }
     });
 
-    if (genderSelect.value) params.append('gender', genderSelect.value);
-    if (natSelect.value) params.append('nat', natSelect.value);
-    
-    const url = `https://randomuser.me/api/?${params.toString()}`;
-
-    const startTime = performance.now();
-    
-    if (isDebugMode) {
-        console.groupCollapsed("%c API Request Details ", "color: #00f2ff; font-weight: bold;");
-        console.log("Endpoint:", url);
-        console.log("Method: GET");
-        console.log("Timestamp:", new Date().toISOString());
-        console.groupEnd();
-    }
-
-    loader.classList.remove('hidden');
-    
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
+    async function fetchUsers() {
+        let count = parseInt($userCountInput.val()) || 12;
+        if (count < 1) count = 1;
+        if (count > 50) count = 50;
         
-        const endTime = performance.now();
-        const duration = (endTime - startTime).toFixed(2);
+        const params = {
+            results: count
+        };
 
+        if ($genderSelect.val()) params.gender = $genderSelect.val();
+        if ($natSelect.val()) params.nat = $natSelect.val();
+        
+        const startTime = performance.now();
+        
         if (isDebugMode) {
-            console.groupCollapsed("%c API Response Analysis ", "color: #7000ff; font-weight: bold;");
-            console.log(`Durata Richiesta: ${duration}ms`);
-            console.log("HTTP Status:", response.status);
-            console.log("Raw Data:", data);
-            console.log("Seed:", data.info.seed);
+            console.groupCollapsed("%c API Request Details ", "color: #00f2ff; font-weight: bold;");
+            console.log("Endpoint: https://randomuser.me/api/");
+            console.log("Parameters:", params);
+            console.log("Method: GET");
+            console.log("Timestamp:", new Date().toISOString());
             console.groupEnd();
         }
 
-        displayUsers(data.results);
-        updateStats(data.results);
-    } catch (error) {
-        console.error("Errore nel recupero dati:", error);
-        userDisplay.innerHTML = `<div class="error-msg">Errore Critico nel Protocollo di Recupero Dati</div>`;
-    } finally {
-        setTimeout(() => loader.classList.add('hidden'), 500);
-    }
-}
-
-function displayUsers(users) {
-    userDisplay.innerHTML = '';
-    users.forEach((user, index) => {
-        const card = document.createElement('div');
-        card.className = 'user-card glass-morphism';
-        card.style.animationDelay = `${index * 0.05}s`;
+        $loader.removeClass('hidden');
         
-        card.innerHTML = `
-            <div class="card-avatar">
-                <img src="${user.picture.large}" alt="${user.name.first}">
-            </div>
-            <div class="user-info">
-                <h3 class="user-name">${user.name.first} ${user.name.last}</h3>
-                <span class="user-tag">${user.login.username}</span>
-                <div class="detail-row">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>${user.email}</span>
-                </div>
-                <div class="detail-row">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <span>${user.location.city}, ${user.nat}</span>
-                </div>
-                <div class="detail-row">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>${user.phone}</span>
-                </div>
-            </div>
-        `;
+        $.ajax({
+            url: 'https://randomuser.me/api/',
+            data: params,
+            dataType: 'json',
+            success: function(data) {
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
 
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = (y - centerY) / 10;
-            const rotateY = (centerX - x) / 10;
+                if (isDebugMode) {
+                    console.groupCollapsed("%c API Response Analysis ", "color: #7000ff; font-weight: bold;");
+                    console.log(`Durata Richiesta: ${duration}ms`);
+                    console.log("Raw Data:", data);
+                    console.log("Seed:", data.info.seed);
+                    console.groupEnd();
+                }
 
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                displayUsers(data.results);
+                updateStats(data.results);
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore nel recupero dati:", error);
+                $userDisplay.html('<div class="error-msg">Errore Critico nel Protocollo di Recupero Dati</div>');
+            },
+            complete: function() {
+                setTimeout(() => $loader.addClass('hidden'), 500);
+            }
         });
+    }
 
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    function displayUsers(users) {
+        $userDisplay.empty();
+        $.each(users, function(index, user) {
+            const $card = $('<div>', {
+                class: 'user-card glass-morphism',
+                css: { 'animation-delay': `${index * 0.05}s` },
+                html: `
+                    <div class="card-avatar">
+                        <img src="${user.picture.large}" alt="${user.name.first}">
+                    </div>
+                    <div class="user-info">
+                        <h3 class="user-name">${user.name.first} ${user.name.last}</h3>
+                        <span class="user-tag">${user.login.username}</span>
+                        <div class="detail-row">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>${user.email}</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>${user.location.city}, ${user.nat}</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>${user.phone}</span>
+                        </div>
+                    </div>
+                `
+            });
+
+            $card.on('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                $(this).css('transform', `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`);
+            });
+
+            $card.on('mouseleave', function() {
+                $(this).css('transform', 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
+            });
+
+            $userDisplay.append($card);
         });
-
-        userDisplay.appendChild(card);
-    });
-}
-
-function updateStats(users) {
-    const total = users.length;
-    if (total === 0) {
-        statsContent.innerHTML = `<div class="empty-stats">Nessun dato disponibile</div>`;
-        return;
     }
-    const males = users.filter(u => u.gender === 'male').length;
-    const females = users.filter(u => u.gender === 'female').length;
-    const avgAge = (users.reduce((acc, u) => acc + u.dob.age, 0) / total).toFixed(1);
 
-    statsContent.innerHTML = `
-        <div class="stat-item">
-            <span class="stat-label">Totale Soggetti</span>
-            <span class="stat-value">${total}</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-label">Uomini</span>
-            <span class="stat-value">${males}</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-label">Donne</span>
-            <span class="stat-value">${females}</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-label">Età Media</span>
-            <span class="stat-value">${avgAge}</span>
-        </div>
-    `;
-}
+    function updateStats(users) {
+        const total = users.length;
+        if (total === 0) {
+            $statsContent.html('<div class="empty-stats">Nessun dato disponibile</div>');
+            return;
+        }
+        const males = users.filter(u => u.gender === 'male').length;
+        const females = users.filter(u => u.gender === 'female').length;
+        const avgAge = (users.reduce((acc, u) => acc + u.dob.age, 0) / total).toFixed(1);
 
-navBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        infoPanels.forEach(p => p.classList.add('hidden'));
-        document.getElementById(targetId).classList.remove('hidden');
-        infoOverlay.classList.remove('hidden');
-    });
-});
-
-closeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        infoOverlay.classList.add('hidden');
-    });
-});
-
-infoOverlay.addEventListener('click', (e) => {
-    if (e.target === infoOverlay) {
-        infoOverlay.classList.add('hidden');
+        $statsContent.html(`
+            <div class="stat-item">
+                <span class="stat-label">Totale Soggetti</span>
+                <span class="stat-value">${total}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Uomini</span>
+                <span class="stat-value">${males}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Donne</span>
+                <span class="stat-value">${females}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Età Media</span>
+                <span class="stat-value">${avgAge}</span>
+            </div>
+        `);
     }
-});
 
-generateBtn.addEventListener('click', fetchUsers);
-[userCountInput, genderSelect, natSelect].forEach(element => {
-    element.addEventListener('change', fetchUsers);
+    $navBtns.on('click', function() {
+        const targetId = $(this).data('target');
+        $infoPanels.addClass('hidden');
+        $(`#${targetId}`).removeClass('hidden');
+        $infoOverlay.removeClass('hidden');
+    });
+
+    $closeBtns.on('click', function() {
+        $infoOverlay.addClass('hidden');
+    });
+
+    $infoOverlay.on('click', function(e) {
+        if ($(e.target).is($infoOverlay)) {
+            $infoOverlay.addClass('hidden');
+        }
+    });
+
+    $generateBtn.on('click', fetchUsers);
+    
+    $([$userCountInput[0], $genderSelect[0], $natSelect[0]]).on('change', fetchUsers);
+
+    fetchUsers();
 });
-window.addEventListener('DOMContentLoaded', fetchUsers);
